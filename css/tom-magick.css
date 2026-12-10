@@ -1,21 +1,21 @@
-/* Tom Magick Showcase Page (/tom-magick/) — Dark Theatrical Red/Black/White */
+/* Tom Magick (/tom-magick/) — Concept 08 Double-Bill Noir Theatrical Styles */
 body.theme-tom { background: var(--color-black); color: var(--color-text-dark); }
 @media (max-width: 639px) { html:has(body.theme-tom) { scroll-padding-top: 124px; } }
-body.theme-tom .site-header { background: var(--color-black); border-bottom: 2px solid var(--color-red); }
-.back-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--color-muted-dark); }
+.back-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--color-muted-dark); }
 .back-link:hover { color: #fff; }
 
-.hero-tom { background: var(--color-black); padding-block: clamp(2.75rem, 6.5vw, 5rem); border-bottom: 1px solid var(--color-border-dark); }
-.hero-tom-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
-@media (min-width: 880px) { .hero-tom-grid { grid-template-columns: 6fr 6fr; gap: 2.75rem; } }
-.award-badge { display: inline-block; margin-bottom: 1.25rem; padding: .4rem .85rem; border: 1px solid var(--color-red); color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.tom-portrait { border: 2px solid var(--color-border-dark); border-bottom: 4px solid var(--color-red); background: var(--color-charcoal); }
+.hero-tom { position: relative; background: var(--color-black); padding-block: clamp(3rem, 7vw, 5.75rem); border-bottom: 1px solid var(--color-border-dark); overflow: clip; }
+.hero-tom::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 75% 30%, rgba(212, 28, 36, .28) 0%, rgba(9, 9, 12, 0) 62%); pointer-events: none; }
+.hero-tom-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+@media (min-width: 880px) { .hero-tom-grid { grid-template-columns: 1.1fr .9fr; gap: 3.5rem; } }
+.hero-tom .serif-accent { color: var(--color-red-on-dark); }
+.award-badge { display: inline-block; margin: 0 0 1.35rem; padding: .45rem .9rem; border: 1px solid var(--color-red); color: #fff; font: 700 .76rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.tom-portrait { border: 1px solid var(--color-border-dark); border-bottom: 3px solid var(--color-red); background: var(--color-charcoal); }
 
-body.theme-tom .service-card { background: var(--color-charcoal); color: var(--color-text-dark); border-color: var(--color-border-dark); border-top: 3px solid var(--color-red); }
-body.theme-tom .service-card p, body.theme-tom .service-card li, body.theme-tom .form-note { color: var(--color-muted-dark); }
 body.theme-tom .enquiry-form { background: var(--color-charcoal); border-color: var(--color-border-dark); color: var(--color-text-dark); }
 body.theme-tom .form-field input, body.theme-tom .form-field select, body.theme-tom .form-field textarea { background: var(--color-black); color: #fff; border-color: var(--color-border-dark); }
+body.theme-tom .form-note { color: var(--color-muted-dark); }
 
-.tom-social-strip { margin-top: 2rem; padding: 1.5rem; background: var(--color-charcoal); border: 1px solid var(--color-border-dark); border-left: 4px solid var(--color-red); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.crosslink-band { padding-block: 2.75rem; background: var(--color-red); color: #fff; }
-.crosslink-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.tom-social-strip { margin-top: 2.5rem; padding: 1.75rem; background: var(--color-black); border: 1px solid var(--color-border-dark); border-top: 3px solid var(--color-red); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.crosslink-band { padding-block: 3rem; background: var(--color-red); color: #fff; }
+.crosslink-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }

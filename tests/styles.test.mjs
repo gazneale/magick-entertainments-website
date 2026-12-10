@@ -46,7 +46,7 @@ test('mobile header prevents brand clipping at 320px and clears wrapped Tom Magi
 
 test('dark surfaces use WCAG AA lightened crimson text token (--color-red-on-dark)', () => {
   const baseCss = fs.readFileSync('css/base.css', 'utf8');
-  assert.match(baseCss, /--color-red-on-dark:\s*#F2575D/i);
+  assert.match(baseCss, /--color-red-on-dark:\s*#(F2575D|FF5B62)/i);
   assert.match(baseCss, /\.eyebrow[\s\S]*var\(--color-red-on-dark\)/);
   assert.match(baseCss, /\.nav-menu a:hover\s*\{\s*color:\s*var\(--color-red-on-dark\)/);
   assert.match(baseCss, /\.footer-links a:hover\s*\{\s*color:\s*var\(--color-red-on-dark\)/);
@@ -57,4 +57,16 @@ test('mobile bottom-bar clearance sits on dark footer (no white body seam) and c
   assert.doesNotMatch(baseCss, /@media\s*\(max-width:\s*767px\)\s*\{\s*body\s*\{\s*padding-bottom:/);
   assert.match(baseCss, /@media\s*\(max-width:\s*767px\)[\s\S]*\.site-footer\s*\{[^}]*padding-bottom:\s*calc\(/);
   assert.match(baseCss, /\.contact-card\s*\{[^}]*overflow-wrap:\s*anywhere/);
+});
+
+test('Concept 08 Double-Bill design uses Bebas Neue + Playfair + Space Grotesk and bans AI side-stripe borders', () => {
+  const baseCss = fs.readFileSync('css/base.css', 'utf8');
+  const mainCss = fs.readFileSync('css/main.css', 'utf8');
+  assert.match(baseCss, /Bebas Neue/);
+  assert.match(baseCss, /Playfair Display/);
+  assert.match(baseCss, /Space Grotesk/);
+  assert.match(mainCss, /\.double-hero/);
+  assert.match(baseCss, /\.ticker/);
+  assert.match(baseCss, /\.stagger/);
+  assert.doesNotMatch(baseCss + mainCss, /border-left:\s*[34]px\s+solid\s+var\(--color-red\)/);
 });

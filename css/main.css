@@ -1,18 +1,35 @@
-/* Magick Entertainments Main Page (/) — Crisp White / Black / Crimson Styles */
-.hero-main { background: var(--color-black); color: #fff; padding-block: clamp(2.75rem, 6vw, 4.75rem); border-bottom: 1px solid var(--color-border-dark); }
-.hero-grid, .illusion-layout { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
-.illusion-layout { align-items: start; }
-@media (min-width: 860px) { .hero-grid, .illusion-layout { grid-template-columns: 7fr 5fr; gap: 2.5rem; } }
+/* Magick Entertainments (/) — Concept 08 Double-Bill Split Styles */
+.double-hero { display: grid; grid-template-columns: 1fr; min-height: clamp(540px, 80vh, 760px); }
+@media (min-width: 920px) { .double-hero { grid-template-columns: 1.05fr 0.95fr; } }
 
-.hero-media { border: 2px solid var(--color-border-dark); border-bottom: 4px solid var(--color-red); background: var(--color-charcoal); }
-.hero-trust-strip { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border-dark); color: var(--color-text-dark); }
+.bill-left { background: var(--color-white); color: var(--color-black); padding: clamp(2.75rem, 6vw, 5.25rem) clamp(1.25rem, 4.5vw, 4rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+.bill-right { position: relative; background: var(--color-black); color: #fff; padding: clamp(2.75rem, 6vw, 5.25rem) clamp(1.25rem, 4.5vw, 4rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow: clip; border-top: 2px solid var(--color-red); }
+@media (min-width: 920px) { .bill-right { border-top: 0; border-left: 2px solid var(--color-red); } }
+.bill-right-bg { position: absolute; inset: 0; }
+.bill-right-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .34; }
+.bill-right-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(212, 28, 36, .28) 0%, rgba(9, 9, 12, .92) 70%); }
+.bill-right > *:not(.bill-right-bg) { position: relative; z-index: 2; }
+.bill-left .serif-accent { color: var(--color-red); }
+.bill-right .serif-accent { color: var(--color-red-on-dark); }
+.bill-copy { max-width: 44ch; font-size: 1.04rem; margin: 0 0 1.75rem; }
+.bill-right .bill-copy { color: #d8d8df; }
+.bill-meta { margin: 0; font-size: .84rem; color: var(--color-muted-light); }
+.bill-right .bill-meta { color: var(--color-muted-dark); }
 
-.illusion-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .65rem; }
-.illusion-list li { padding: .7rem .9rem; background: var(--color-white); border: 1px solid var(--color-border-light); border-left: 3px solid var(--color-red); font-weight: 700; }
-.illusion-box { padding: 1.5rem; background: var(--color-black); color: #fff; border-top: 4px solid var(--color-red); }
-.illusion-box p { color: var(--color-text-dark); }
+/* Bold Illusion Hire Roster */
+.roster-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
+@media (min-width: 880px) { .roster-grid { grid-template-columns: 1.3fr 1fr; gap: 3.5rem; } }
+.roster-list { list-style: none; margin: 1.25rem 0 1.75rem; padding: 0; border-top: 2px solid var(--color-black); }
+.roster-list li { padding: .85rem 0; border-bottom: 1px solid var(--color-border-light); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font: 400 clamp(1.7rem, 3.3vw, 2.5rem)/1 var(--font-display); letter-spacing: .03em; }
+.roster-list span { font: 700 .74rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--color-red); }
+.hire-note { background: var(--color-black); color: #fff; padding: 2.25rem; border-top: 3px solid var(--color-red); }
+.hire-note h3 { color: var(--color-red-on-dark); }
+.hire-note p { color: #d4d4dc; }
 
-.compliance-strip { margin-top: 2rem; padding: 1.5rem; background: var(--color-black); color: #fff; border-left: 4px solid var(--color-red); display: grid; grid-template-columns: 1fr; gap: 1rem; }
-@media (min-width: 720px) { .compliance-strip { grid-template-columns: repeat(3, 1fr); } }
-.compliance-item h3 { font-size: 1.05rem; color: #fff; margin-bottom: .3rem; }
+/* Venue Compliance Strip (Clean hairline columns) */
+.compliance-strip { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr; background: var(--color-black); color: #fff; border-top: 3px solid var(--color-red); }
+@media (min-width: 760px) { .compliance-strip { grid-template-columns: repeat(3, 1fr); } }
+.compliance-item { padding: 1.75rem; border-bottom: 1px solid var(--color-border-dark); }
+@media (min-width: 760px) { .compliance-item { border-bottom: 0; border-right: 1px solid var(--color-border-dark); } .compliance-item:last-child { border-right: 0; } }
+.compliance-item h3 { font-size: 1.4rem; color: #fff; margin-bottom: .4rem; }
 .compliance-item p { margin: 0; font-size: .92rem; color: var(--color-muted-dark); }

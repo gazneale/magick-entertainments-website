@@ -55,3 +55,12 @@ test('index.html honeypot field is excluded from keyboard focus, autofill, and a
   assert.match(doc, /<p[^>]*class="hp-field"[^>]*aria-hidden="true"/);
   assert.match(doc, /<input[^>]*name="bot-field"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
 });
+
+test('index.html implements Concept 08 Double-Bill split hero and crimson trust ticker', () => {
+  const doc = html();
+  assert.match(doc, /class="double-hero"/);
+  assert.match(doc, /class="bill-left"/);
+  assert.match(doc, /class="bill-right"/);
+  assert.match(doc, /class="ticker"/);
+  assert.match(doc, /Bebas\+Neue/);
+});
