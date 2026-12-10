@@ -10,7 +10,6 @@ test('index.html includes required sections, real business facts, and edit marke
     'Making Every Event Magical',
     'Info@magickentertainments.co.uk',
     'href="/tom-magick/"',
-    'Lazer Levitation',
     'Chair Levitation',
     'Cube Zag Illusion',
     'Crystal Metamorphosis',
@@ -28,6 +27,7 @@ test('index.html includes required sections, real business facts, and edit marke
   ]) {
     assert.ok(doc.includes(snippet), `Missing expected content: ${snippet}`);
   }
+  assert.doesNotMatch(doc, /Lazer Levitation/i, 'Lazer Levitation was removed and should not be listed');
   assert.doesNotMatch(doc, /fbcdn\.net|scontent\./i, 'Must not hotlink Facebook CDN images');
   assert.match(doc, /class="[^"]*\breveal-band\b/);
   assert.match(doc, /"@type"\s*:\s*"EntertainmentBusiness"/);
