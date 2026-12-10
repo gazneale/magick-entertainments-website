@@ -88,11 +88,23 @@
     if (nextBtn) nextBtn.addEventListener('click', () => render(idx + 1));
     box.addEventListener('click', (e) => { if (e.target === box) close(); });
 
+    const focusables = [prevBtn, nextBtn, closeBtn].filter(Boolean);
     doc.addEventListener('keydown', (e) => {
       if (!box.classList.contains('is-open')) return;
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') render(idx - 1);
       else if (e.key === 'ArrowRight') render(idx + 1);
+      else if (e.key === 'Tab' && focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && doc.activeElement === first) {
+          e.preventDefault();
+          if (typeof last.focus === 'function') last.focus();
+        } else if (!e.shiftKey && doc.activeElement === last) {
+          e.preventDefault();
+          if (typeof first.focus === 'function') first.focus();
+        }
+      }
     });
   }
 

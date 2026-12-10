@@ -41,8 +41,11 @@ test('all local asset references resolve on disk and contact tokens stay consist
   }
 });
 
-test('core HTML + CSS + JS payload stays lightweight (<= 60 KB uncompressed)', () => {
-  const files = ['index.html', 'tom-magick/index.html', 'css/base.css', 'css/main.css', 'css/tom-magick.css', 'js/main.js'];
-  const totalBytes = files.reduce((sum, f) => sum + fs.statSync(f).size, 0);
-  assert.ok(totalBytes <= 61440, `Payload too large: ${totalBytes} bytes`);
+test('each page core HTML + CSS + JS payload stays lightweight (<= 45 KB uncompressed per page)', () => {
+  const mainPage = ['index.html', 'css/base.css', 'css/main.css', 'js/main.js'];
+  const tomPage = ['tom-magick/index.html', 'css/base.css', 'css/tom-magick.css', 'js/main.js'];
+  for (const [label, files] of [['/', mainPage], ['/tom-magick/', tomPage]]) {
+    const totalBytes = files.reduce((sum, f) => sum + fs.statSync(f).size, 0);
+    assert.ok(totalBytes <= 46080, `${label} payload too large: ${totalBytes} bytes`);
+  }
 });

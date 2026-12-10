@@ -34,3 +34,27 @@ test('main.css and tom-magick.css exist and establish light vs dark themes', () 
   assert.match(tomCss, /body\.theme-tom|body\[data-theme="tom"\]/);
   assert.match(tomCss, /var\(--color-black\)|#0A0A0A/i);
 });
+
+test('mobile header prevents brand clipping at 320px and clears wrapped Tom Magick header', () => {
+  const baseCss = fs.readFileSync('css/base.css', 'utf8');
+  const tomCss = fs.readFileSync('css/tom-magick.css', 'utf8');
+  assert.doesNotMatch(baseCss, /\.brand-link\s*\{[^}]*flex-shrink:\s*0/);
+  assert.match(baseCss, /\.brand-link\s*\{[^}]*min-width:\s*0/);
+  assert.match(baseCss, /\.brand-link\s*\{[^}]*clamp\(/);
+  assert.match(tomCss, /scroll-padding-top:\s*12[0-9]px/);
+});
+
+test('dark surfaces use WCAG AA lightened crimson text token (--color-red-on-dark)', () => {
+  const baseCss = fs.readFileSync('css/base.css', 'utf8');
+  assert.match(baseCss, /--color-red-on-dark:\s*#F2575D/i);
+  assert.match(baseCss, /\.eyebrow[\s\S]*var\(--color-red-on-dark\)/);
+  assert.match(baseCss, /\.nav-menu a:hover\s*\{\s*color:\s*var\(--color-red-on-dark\)/);
+  assert.match(baseCss, /\.footer-links a:hover\s*\{\s*color:\s*var\(--color-red-on-dark\)/);
+});
+
+test('mobile bottom-bar clearance sits on dark footer (no white body seam) and contact cards wrap long emails', () => {
+  const baseCss = fs.readFileSync('css/base.css', 'utf8');
+  assert.doesNotMatch(baseCss, /@media\s*\(max-width:\s*767px\)\s*\{\s*body\s*\{\s*padding-bottom:/);
+  assert.match(baseCss, /@media\s*\(max-width:\s*767px\)[\s\S]*\.site-footer\s*\{[^}]*padding-bottom:\s*calc\(/);
+  assert.match(baseCss, /\.contact-card\s*\{[^}]*overflow-wrap:\s*anywhere/);
+});

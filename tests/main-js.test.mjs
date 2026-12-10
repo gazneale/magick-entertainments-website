@@ -152,3 +152,40 @@ test('initLightbox opens selected photo, wraps next/prev indices, and closes on 
   assert.equal(lightbox.getAttribute('aria-hidden'), 'true');
   assert.equal(item0.isFocused(), true);
 });
+
+test('initLightbox traps Tab and Shift+Tab focus within lightbox controls while open', () => {
+  const item0 = createElement({ 'data-lightbox-src': 'img0.svg', 'data-lightbox-alt': 'Photo Zero' });
+  const lightbox = createElement({ 'aria-hidden': 'true' });
+  const img = createElement();
+  const caption = createElement();
+  const prevBtn = createElement();
+  const nextBtn = createElement();
+  const closeBtn = createElement();
+
+  lightbox.querySelector = (sel) => ({
+    '.lightbox-img': img,
+    '.lightbox-caption': caption,
+    '.lightbox-close': closeBtn,
+    '.lightbox-prev': prevBtn,
+    '.lightbox-next': nextBtn,
+  }[sel] ?? null);
+
+  const doc = createDocument(
+    { '.lightbox': lightbox },
+    { '[data-lightbox-src]': [item0] }
+  );
+  initLightbox(doc);
+  item0.dispatch('click');
+
+  let prevented = false;
+  doc.activeElement = closeBtn;
+  doc.dispatch('keydown', { key: 'Tab', shiftKey: false, preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(prevBtn.isFocused(), true);
+
+  prevented = false;
+  doc.activeElement = prevBtn;
+  doc.dispatch('keydown', { key: 'Tab', shiftKey: true, preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(closeBtn.isFocused(), true);
+});

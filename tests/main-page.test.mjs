@@ -49,3 +49,9 @@ test('index.html Netlify Form has all required attributes and valid service pre-
     assert.ok(optionValues.includes(val), `CTA service "${val}" has no matching <option>`);
   }
 });
+
+test('index.html honeypot field is excluded from keyboard focus, autofill, and assistive tech', () => {
+  const doc = html();
+  assert.match(doc, /<p[^>]*class="hp-field"[^>]*aria-hidden="true"/);
+  assert.match(doc, /<input[^>]*name="bot-field"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
+});

@@ -43,3 +43,13 @@ test('tom-magick/index.html Netlify Form has required attributes and CTA pre-fil
     assert.ok(optionValues.includes(val), `CTA show "${val}" has no matching <option>`);
   }
 });
+
+test('tom-magick/index.html hero includes above-the-fold Call and WhatsApp CTAs and safe honeypot', () => {
+  const doc = html();
+  const heroMatch = doc.match(/<section[^>]*class="hero-tom"[\s\S]*?<\/section>/);
+  assert.ok(heroMatch, 'Missing .hero-tom section');
+  assert.match(heroMatch[0], /href="tel:\[PHONE_TEL\]"/);
+  assert.match(heroMatch[0], /href="https:\/\/wa\.me\/\[WHATSAPP_NUMBER\]/);
+  assert.match(doc, /<p[^>]*class="hp-field"[^>]*aria-hidden="true"/);
+  assert.match(doc, /<input[^>]*name="bot-field"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
+});

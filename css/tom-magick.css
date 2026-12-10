@@ -1,5 +1,6 @@
 /* Tom Magick Showcase Page (/tom-magick/) — Dark Theatrical Red/Black/White */
 body.theme-tom { background: var(--color-black); color: var(--color-text-dark); }
+@media (max-width: 639px) { html:has(body.theme-tom) { scroll-padding-top: 124px; } }
 body.theme-tom .site-header { background: var(--color-black); border-bottom: 2px solid var(--color-red); }
 .back-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--color-muted-dark); }
 .back-link:hover { color: #fff; }
