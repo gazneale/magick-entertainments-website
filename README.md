@@ -45,12 +45,8 @@ node --test tests/*.test.mjs
 
 ## 3. Pre-Launch Checklist (Before Going Live)
 
-### A. Replace Phone & WhatsApp Placeholders
-Search and replace these 3 placeholder tokens across **`index.html`**, **`tom-magick/index.html`**, and **`thanks/index.html`**:
-
-- `[PHONE_DISPLAY]` → Human-readable UK number, e.g. `07700 900123`
-- `[PHONE_TEL]` → Dialable format with no spaces, e.g. `+447700900123`
-- `[WHATSAPP_NUMBER]` → International digits only (no `+`, no spaces, no leading `0`), e.g. `447700900123`
+### A. Contact Details (Already Live)
+Phone &amp; WhatsApp are wired to **`07511 572422`** (`tel:+447511572422` and `https://wa.me/447511572422`) and email to **`Info@magickentertainments.co.uk`**. To change them in the future, search and replace across **`index.html`**, **`tom-magick/index.html`**, and **`thanks/index.html`**.
 
 ### B. Swap Placeholder SVGs for Real Photos
 All placeholder images currently live in `images/` as lightweight `.svg` files showing their subject and recommended dimensions.

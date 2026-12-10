@@ -24,6 +24,7 @@ test('tom-magick/index.html includes dark theatrical theme, scroll-reveal bands,
   }
   const revealCount = (doc.match(/class="[^"]*\breveal-band\b/g) || []).length;
   assert.ok(revealCount >= 2, 'Expected at least 2 sticky scroll-reveal photo bands on /tom-magick/');
+  assert.doesNotMatch(doc, /skiddle/i, 'Skiddle links must be removed');
   assert.doesNotMatch(doc, /fbcdn\.net|scontent\./i);
   assert.match(doc, /"@type"\s*:\s*"Person"/);
 });
@@ -48,8 +49,8 @@ test('tom-magick/index.html hero includes above-the-fold Call and WhatsApp CTAs 
   const doc = html();
   const heroMatch = doc.match(/<section[^>]*class="hero-tom"[\s\S]*?<\/section>/);
   assert.ok(heroMatch, 'Missing .hero-tom section');
-  assert.match(heroMatch[0], /href="tel:\[PHONE_TEL\]"/);
-  assert.match(heroMatch[0], /href="https:\/\/wa\.me\/\[WHATSAPP_NUMBER\]/);
+  assert.match(heroMatch[0], /href="tel:\+447511572422"/);
+  assert.match(heroMatch[0], /href="https:\/\/wa\.me\/447511572422/);
   assert.match(doc, /<p[^>]*class="hp-field"[^>]*aria-hidden="true"/);
   assert.match(doc, /<input[^>]*name="bot-field"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
 });
