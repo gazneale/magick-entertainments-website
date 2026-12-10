@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#160708"/>
+  <line x1="0" y1="900" x2="1600" y2="0" stroke="#C41E24" stroke-width="2" opacity="0.18"/>
+  <line x1="0" y1="0" x2="1600" y2="900" stroke="#FFFFFF" stroke-width="1" opacity="0.06"/>
+  <rect x="36" y="36" width="1528" height="828" fill="none" stroke="#C41E24" stroke-width="2"/>
+  <rect x="690" y="358" width="220" height="4" fill="#C41E24"/>
+  <text x="800" y="406" text-anchor="middle" fill="#C41E24" font-family="Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4">SCROLL-REVEAL WINDOW 02</text>
+  <text x="800" y="464" text-anchor="middle" fill="#FFFFFF" font-family="Impact, Arial Narrow, sans-serif" font-size="44" letter-spacing="2">MAGICK UNLEASHED FINALE</text>
+  <text x="800" y="512" text-anchor="middle" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="20">Cold-spark stage finale &amp; illusions · 1600×900</text>
+  <text x="800" y="546" text-anchor="middle" fill="#71717A" font-family="monospace" font-size="16">Replace: images/tom-magick/reveal-stage-finale.svg</text>
+</svg>
