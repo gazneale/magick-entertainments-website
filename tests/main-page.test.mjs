@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const html = () => fs.readFileSync('index.html', 'utf8');
+
+test('index.html includes required sections, real business facts, and edit markers', () => {
+  const doc = html();
+  for (const snippet of [
+    'Making Every Event Magical',
+    'Info@magickentertainments.co.uk',
+    'href="/tom-magick/"',
+    'Lazer Levitation',
+    'Chair Levitation',
+    'Cube Zag Illusion',
+    'Crystal Metamorphosis',
+    'Spikes Through Arm',
+    'Equity',
+    'First Act Insurance',
+    'DBS',
+    'PAT',
+    '48 hours',
+    'NDA',
+    '<!-- EDIT: CONTACT DETAILS -->',
+    '<!-- EDIT: ILLUSION HIRE PRICING -->',
+    '<!-- EDIT: ILLUSION HIRE LIST -->',
+    '<!-- EDIT: REVIEWS -->',
+  ]) {
+    assert.ok(doc.includes(snippet), `Missing expected content: ${snippet}`);
+  }
+  assert.doesNotMatch(doc, /fbcdn\.net|scontent\./i, 'Must not hotlink Facebook CDN images');
+  assert.match(doc, /class="[^"]*\breveal-band\b/);
+  assert.match(doc, /"@type"\s*:\s*"EntertainmentBusiness"/);
+  assert.match(doc, /property="og:title"/);
+});
+
+test('index.html Netlify Form has all required attributes and valid service pre-fill parity', () => {
+  const doc = html();
+  assert.match(doc, /<form[^>]*name="magick-enquiry"[^>]*data-netlify="true"/);
+  assert.match(doc, /netlify-honeypot="bot-field"/);
+  assert.match(doc, /action="\/thanks\/"/);
+  assert.match(doc, /<input[^>]*type="hidden"[^>]*name="form-name"[^>]*value="magick-enquiry"/);
+  assert.match(doc, /name="bot-field"/);
+
+  const optionValues = [...doc.matchAll(/<option\s+value="([^"]+)"/g)].map((m) => m[1]);
+  const triggerValues = [...doc.matchAll(/data-enquire-service="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(triggerValues.length >= 5, 'Expected at least 5 service enquiry CTAs');
+  for (const val of triggerValues) {
+    assert.ok(optionValues.includes(val), `CTA service "${val}" has no matching <option>`);
+  }
+});
