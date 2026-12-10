@@ -16,6 +16,19 @@
 .bill-meta { margin: 0; font-size: .84rem; color: var(--color-muted-light); }
 .bill-right .bill-meta { color: var(--color-muted-dark); }
 
+/* Equipment Hire Stock Ledger (3-column exposed hairline grid) */
+.stock-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem; }
+@media (min-width: 860px) { .stock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--color-border-dark); border-bottom: 1px solid var(--color-border-dark); } }
+.stock-col { border-top: 2px solid var(--color-red); padding-top: 1.5rem; }
+@media (min-width: 860px) { .stock-col { border-top: 2px solid var(--color-red); border-right: 1px solid var(--color-border-dark); padding: 1.75rem 1.75rem 1.75rem 0; } .stock-col:not(:first-child) { padding-left: 1.75rem; } .stock-col:last-child { border-right: 0; padding-right: 0; } }
+.stock-col h3 { margin: 0 0 1rem; font-size: clamp(1.6rem, 2.5vw, 2rem); color: #fff; }
+.stock-list { list-style: none; margin: 0; padding: 0; }
+.stock-list li { display: flex; justify-content: space-between; align-items: baseline; gap: .85rem; padding: .7rem 0; border-bottom: 1px solid var(--color-border-dark); font-size: .95rem; color: var(--color-text-dark); }
+.stock-list li:last-child { border-bottom: 0; }
+.stock-qty { flex-shrink: 0; font: 400 1.25rem/1 var(--font-display); letter-spacing: .06em; color: var(--color-red-on-dark); }
+.stock-foot { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.stock-foot p { margin: 0; max-width: 58ch; color: var(--color-muted-dark); font-size: .95rem; }
+
 /* Bold Illusion Hire Roster */
 .roster-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
 @media (min-width: 880px) { .roster-grid { grid-template-columns: 1.3fr 1fr; gap: 3.5rem; } }

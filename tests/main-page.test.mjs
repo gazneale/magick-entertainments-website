@@ -64,3 +64,31 @@ test('index.html implements Concept 08 Double-Bill split hero and crimson trust 
   assert.match(doc, /class="ticker"/);
   assert.match(doc, /Bebas\+Neue/);
 });
+
+test('index.html includes Equipment Hire Stock List with SFX, Sound & PA, and Lighting gear', () => {
+  const doc = html();
+  for (const item of [
+    'id="equipment-hire"',
+    '<!-- EDIT: EQUIPMENT HIRE STOCK -->',
+    'Special Effects',
+    'FX Confetti Shots',
+    'La Matra Pyro System',
+    'Low Fog Machine',
+    'Spark Machines',
+    'Sound &amp; PA',
+    'LD MAUI Line Array Stacks',
+    'LD ICOA 15 Active Speakers',
+    'Behringer X AIR XR12',
+    'Behringer X32 Compact',
+    'Sennheiser Wireless Radio Mic System',
+    'Lighting',
+    '200 Zoom Lights',
+    'Zoom Wash Lights',
+    'Equinox MK2 LED Battens',
+    'QTX Blinders',
+    'QTX Small PAR Lights',
+    'data-enquire-service="Equipment Hire (SFX / PA / Lighting)"',
+  ]) {
+    assert.ok(doc.includes(item), `Missing equipment hire item/marker: ${item}`);
+  }
+});

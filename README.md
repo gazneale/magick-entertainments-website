@@ -71,7 +71,7 @@ In `tom-magick/index.html`, search for `<!-- EDIT: SHOWREEL VIDEO -->`, uncommen
 
 When asking an AI assistant to update this site, point it to this `README.md` and keep these rules:
 
-- **Editable markers:** Look for `<!-- EDIT: CONTACT DETAILS -->`, `<!-- EDIT: SERVICES -->`, `<!-- EDIT: ILLUSION HIRE LIST -->`, `<!-- EDIT: ILLUSION HIRE PRICING -->`, `<!-- EDIT: REVIEWS -->`, `<!-- EDIT: GALLERY -->`, `<!-- EDIT: SHOWS -->`, and `<!-- EDIT: SHOWREEL VIDEO -->`.
+- **Editable markers:** Look for `<!-- EDIT: CONTACT DETAILS -->`, `<!-- EDIT: SERVICES -->`, `<!-- EDIT: EQUIPMENT HIRE STOCK -->`, `<!-- EDIT: ILLUSION HIRE LIST -->`, `<!-- EDIT: ILLUSION HIRE PRICING -->`, `<!-- EDIT: REVIEWS -->`, `<!-- EDIT: GALLERY -->`, `<!-- EDIT: SHOWS -->`, and `<!-- EDIT: SHOWREEL VIDEO -->`.
 - **Shared contact info lives in 3 files:** Whenever updating phone, WhatsApp, or email (`Info@magickentertainments.co.uk`), update `index.html`, `tom-magick/index.html`, and `thanks/index.html` together.
 - **Brand colours live in `css/base.css` (`:root`):** Strictly red (`#C41E24`), black (`#0A0A0A` / `#1A1A1D`), and white (`#FFFFFF` / `#F5F5F5`).
 - **Do not break the scroll-reveal effect:** The `.reveal-band` photo reveal relies on `position: sticky` + `overflow: clip`. Never change `overflow-x: clip` on `body` or `overflow: clip` on `.reveal-aperture` to `overflow: hidden`, and never use `background-attachment: fixed`.
