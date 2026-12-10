@@ -46,7 +46,7 @@ node --test tests/*.test.mjs
 ## 3. Pre-Launch Checklist (Before Going Live)
 
 ### A. Contact Details (Already Live)
-Phone &amp; WhatsApp are wired to **`07511 572422`** (`tel:+447511572422` and `https://wa.me/447511572422`) and email to **`Info@magickentertainments.co.uk`**. To change them in the future, search and replace across **`index.html`**, **`tom-magick/index.html`**, and **`thanks/index.html`**.
+Phone &amp; WhatsApp are wired to **`07511 572422`** (`tel:+447511572422` and `https://wa.me/447511572422`) and email to **`tigglaves@live.co.uk`**. To change them in the future, search and replace across **`index.html`**, **`tom-magick/index.html`**, and **`thanks/index.html`**.
 
 ### B. Swap Placeholder SVGs for Real Photos
 All placeholder images currently live in `images/` as lightweight `.svg` files showing their subject and recommended dimensions.
@@ -68,7 +68,7 @@ In `tom-magick/index.html`, search for `<!-- EDIT: SHOWREEL VIDEO -->`, uncommen
 When asking an AI assistant to update this site, point it to this `README.md` and keep these rules:
 
 - **Editable markers:** Look for `<!-- EDIT: CONTACT DETAILS -->`, `<!-- EDIT: SERVICES -->`, `<!-- EDIT: EQUIPMENT HIRE STOCK -->`, `<!-- EDIT: ILLUSION HIRE LIST -->`, `<!-- EDIT: ILLUSION HIRE PRICING -->`, `<!-- EDIT: REVIEWS -->`, `<!-- EDIT: GALLERY -->`, `<!-- EDIT: SHOWS -->`, and `<!-- EDIT: SHOWREEL VIDEO -->`.
-- **Shared contact info lives in 3 files:** Whenever updating phone, WhatsApp, or email (`Info@magickentertainments.co.uk`), update `index.html`, `tom-magick/index.html`, and `thanks/index.html` together.
+- **Shared contact info lives in 3 files:** Whenever updating phone, WhatsApp, or email (`tigglaves@live.co.uk`), update `index.html`, `tom-magick/index.html`, and `thanks/index.html` together.
 - **Brand colours live in `css/base.css` (`:root`):** Strictly red (`#C41E24`), black (`#0A0A0A` / `#1A1A1D`), and white (`#FFFFFF` / `#F5F5F5`).
 - **Do not break the scroll-reveal effect:** The `.reveal-band` photo reveal relies on `position: sticky` + `overflow: clip`. Never change `overflow-x: clip` on `body` or `overflow: clip` on `.reveal-aperture` to `overflow: hidden`, and never use `background-attachment: fixed`.
 - **Keep Netlify Forms attributes intact:** Do not remove `data-netlify="true"`, `netlify-honeypot="bot-field"`, `action="/thanks/"`, or the hidden `<input name="form-name">` on either `<form>`.
@@ -87,7 +87,7 @@ When asking an AI assistant to update this site, point it to this `README.md` an
 3. **Turn On Netlify Forms Email Notifications:**
    - In Netlify Dashboard, go to **Forms** (you will see `magick-enquiry` and `tom-magick-enquiry` detected automatically after the first deploy).
    - Open **Form notifications → Add notification → Email notification**.
-   - Set **Email to notify** to `Info@magickentertainments.co.uk` for both forms.
+   - Set **Email to notify** to `tigglaves@live.co.uk` for both forms.
    - Send a live test enquiry from both `/` and `/tom-magick/` to verify email delivery and the `/thanks/` confirmation page.
 4. **Connect `magickentertainments.co.uk`:**
    - In Netlify Dashboard, go to **Domain management → Add a domain** → enter `magickentertainments.co.uk`.

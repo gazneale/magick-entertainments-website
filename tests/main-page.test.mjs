@@ -8,7 +8,7 @@ test('index.html includes required sections, real business facts, and edit marke
   const doc = html();
   for (const snippet of [
     'Making Every Event Magical',
-    'Info@magickentertainments.co.uk',
+    'tigglaves@live.co.uk',
     'href="/tom-magick/"',
     'Cube Zag Illusion',
     'Chair Levitation',

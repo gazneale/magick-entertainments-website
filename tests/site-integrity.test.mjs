@@ -17,7 +17,7 @@ test('supporting pages, Netlify config, SEO files, and README exist with require
   assert.ok(sitemap.includes('https://magickentertainments.co.uk/'));
   assert.ok(sitemap.includes('https://magickentertainments.co.uk/tom-magick/'));
   const readme = fs.readFileSync('README.md', 'utf8');
-  for (const topic of ['07511 572422', 'Info@magickentertainments.co.uk', 'Netlify Forms', 'magickentertainments.co.uk']) {
+  for (const topic of ['07511 572422', 'tigglaves@live.co.uk', 'Netlify Forms', 'magickentertainments.co.uk']) {
     assert.ok(readme.includes(topic), `README.md missing guidance on ${topic}`);
   }
 });
@@ -35,9 +35,10 @@ test('all local asset references resolve on disk and contact tokens stay consist
   }
   for (const page of ['index.html', 'tom-magick/index.html', 'thanks/index.html']) {
     const html = fs.readFileSync(page, 'utf8');
-    for (const token of ['07511 572422', 'tel:+447511572422', 'https://wa.me/447511572422', 'Info@magickentertainments.co.uk']) {
+    for (const token of ['07511 572422', 'tel:+447511572422', 'https://wa.me/447511572422', 'tigglaves@live.co.uk']) {
       assert.ok(html.includes(token), `Missing live contact detail ${token} in ${page}`);
     }
+    assert.doesNotMatch(html, /Info@magickentertainments\.co\.uk/i, `Old email still present in ${page}`);
     assert.doesNotMatch(html, /\[PHONE_DISPLAY\]|\[PHONE_TEL\]|\[WHATSAPP_NUMBER\]/, `Leftover phone placeholder in ${page}`);
     assert.doesNotMatch(html, /skiddle/i, `Leftover Skiddle link in ${page}`);
   }
