@@ -27,9 +27,18 @@ const REQUIRED_JPGS = [
   'images/tom-magick/gallery-4.jpg',
 ];
 
-test('all required local real JPEG assets and favicon SVG exist and are valid', () => {
+test('all required local real JPEG assets, official PNG logos, and favicon SVG exist and are valid', () => {
   assert.ok(fs.existsSync('images/shared/favicon.svg'), 'Missing favicon.svg');
   assert.match(fs.readFileSync('images/shared/favicon.svg', 'utf8'), /^<svg\b/i);
+
+  for (const png of ['images/shared/magick-logo.png', 'images/shared/magick-logo-header.png']) {
+    assert.ok(fs.existsSync(png), `Missing PNG logo: ${png}`);
+    const buf = fs.readFileSync(png);
+    assert.equal(buf[0], 0x89, `${png} is not a valid PNG`);
+    assert.equal(buf[1], 0x50, `${png} is not a valid PNG`);
+    assert.equal(buf[2], 0x4e, `${png} is not a valid PNG`);
+    assert.equal(buf[3], 0x47, `${png} is not a valid PNG`);
+  }
 
   for (const file of REQUIRED_JPGS) {
     assert.ok(fs.existsSync(file), `Missing photo: ${file}`);

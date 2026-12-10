@@ -61,6 +61,7 @@ test('index.html honeypot field is excluded from keyboard focus, autofill, and a
 
 test('index.html implements Concept 08 Double-Bill split hero and crimson trust ticker', () => {
   const doc = html();
+  assert.match(doc, /images\/shared\/magick-logo-header\.png/);
   assert.match(doc, /class="double-hero"/);
   assert.match(doc, /class="bill-left"/);
   assert.match(doc, /class="bill-right"/);
