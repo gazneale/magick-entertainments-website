@@ -1,142 +1,109 @@
-/* ==========================================================================
-   Magick Entertainments — Minimal Progressive-Enhancement Interactions
-   Zero dependencies, zero scroll listeners.
-   ========================================================================== */
-
-(function () {
+/* Magick Entertainments — Minimal Progressive-Enhancement Interactions */
+(() => {
   'use strict';
 
   function initMobileNav(doc) {
-    var toggle = doc.querySelector('.nav-toggle');
-    var menu = doc.querySelector('.nav-menu');
+    const toggle = doc.querySelector('.nav-toggle');
+    const menu = doc.querySelector('.nav-menu');
     if (!toggle || !menu) return;
 
-    function closeMenu() {
+    const close = () => {
       menu.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
-    }
+    };
 
-    toggle.addEventListener('click', function () {
-      var isOpen = menu.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
     });
 
-    var links = menu.querySelectorAll('a');
-    for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener('click', closeMenu);
-    }
+    for (const link of menu.querySelectorAll('a')) link.addEventListener('click', close);
 
-    doc.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-        closeMenu();
+    doc.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        close();
         if (typeof toggle.focus === 'function') toggle.focus();
       }
     });
   }
 
   function initServicePrefill(doc) {
-    var select = doc.querySelector('select[name="service"]');
-    var triggers = doc.querySelectorAll('[data-enquire-service]');
+    const select = doc.querySelector('select[name="service"]');
+    const triggers = doc.querySelectorAll('[data-enquire-service]');
     if (!select || !triggers.length) return;
 
-    function hasOption(val) {
-      var opts = select.options || [];
-      for (var i = 0; i < opts.length; i++) {
-        if (opts[i].value === val) return true;
-      }
-      return false;
-    }
+    const hasOption = (val) => Array.from(select.options || []).some((o) => o.value === val);
 
-    for (var i = 0; i < triggers.length; i++) {
-      triggers[i].addEventListener('click', function (event) {
-        var trigger = event.currentTarget || event.target;
-        var service = trigger.getAttribute('data-enquire-service');
-        if (service && hasOption(service)) {
-          select.value = service;
-        }
+    for (const trigger of triggers) {
+      trigger.addEventListener('click', (e) => {
+        const el = e.currentTarget || e.target;
+        const service = el.getAttribute('data-enquire-service');
+        if (service && hasOption(service)) select.value = service;
       });
     }
   }
 
   function initLightbox(doc) {
-    var lightbox = doc.querySelector('.lightbox');
-    var items = Array.prototype.slice.call(doc.querySelectorAll('[data-lightbox-src]'));
-    if (!lightbox || !items.length) return;
+    const box = doc.querySelector('.lightbox');
+    const items = Array.from(doc.querySelectorAll('[data-lightbox-src]'));
+    if (!box || !items.length) return;
 
-    var img = lightbox.querySelector('.lightbox-img');
-    var caption = lightbox.querySelector('.lightbox-caption');
-    var closeBtn = lightbox.querySelector('.lightbox-close');
-    var prevBtn = lightbox.querySelector('.lightbox-prev');
-    var nextBtn = lightbox.querySelector('.lightbox-next');
+    const img = box.querySelector('.lightbox-img');
+    const caption = box.querySelector('.lightbox-caption');
+    const closeBtn = box.querySelector('.lightbox-close');
+    const prevBtn = box.querySelector('.lightbox-prev');
+    const nextBtn = box.querySelector('.lightbox-next');
     if (!img) return;
 
-    var currentIndex = 0;
-    var lastTrigger = null;
+    let idx = 0;
+    let lastTrigger = null;
 
-    function render(index) {
-      currentIndex = (index + items.length) % items.length;
-      var item = items[currentIndex];
-      var src = item.getAttribute('data-lightbox-src') || '';
-      var alt = item.getAttribute('data-lightbox-alt') || '';
-      img.src = src;
+    const render = (next) => {
+      idx = (next + items.length) % items.length;
+      const item = items[idx];
+      const alt = item.getAttribute('data-lightbox-alt') || (item.querySelector && item.querySelector('img') ? item.querySelector('img').alt : '') || '';
+      img.src = item.getAttribute('data-lightbox-src') || '';
       img.alt = alt;
       if (caption) caption.textContent = alt;
-    }
+    };
 
-    function openAt(index, trigger) {
-      lastTrigger = trigger || items[index];
-      render(index);
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
+    const openAt = (i, trigger) => {
+      lastTrigger = trigger || items[i];
+      render(i);
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
       if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
-    }
+    };
 
-    function close() {
-      if (!lightbox.classList.contains('is-open')) return;
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
-        lastTrigger.focus();
-      }
-    }
+    const close = () => {
+      if (!box.classList.contains('is-open')) return;
+      box.classList.remove('is-open');
+      box.setAttribute('aria-hidden', 'true');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    };
 
-    items.forEach(function (item, idx) {
-      item.addEventListener('click', function () {
-        openAt(idx, item);
-      });
-    });
-
+    items.forEach((item, i) => item.addEventListener('click', () => openAt(i, item)));
     if (closeBtn) closeBtn.addEventListener('click', close);
-    if (prevBtn) prevBtn.addEventListener('click', function () { render(currentIndex - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { render(currentIndex + 1); });
+    if (prevBtn) prevBtn.addEventListener('click', () => render(idx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => render(idx + 1));
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
 
-    lightbox.addEventListener('click', function (event) {
-      if (event.target === lightbox) close();
-    });
-
-    doc.addEventListener('keydown', function (event) {
-      if (!lightbox.classList.contains('is-open')) return;
-      if (event.key === 'Escape') close();
-      else if (event.key === 'ArrowLeft') render(currentIndex - 1);
-      else if (event.key === 'ArrowRight') render(currentIndex + 1);
+    doc.addEventListener('keydown', (e) => {
+      if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') render(idx - 1);
+      else if (e.key === 'ArrowRight') render(idx + 1);
     });
   }
 
-  function initAll(doc) {
-    initMobileNav(doc);
-    initServicePrefill(doc);
-    initLightbox(doc);
-  }
+  const initAll = (doc) => { initMobileNav(doc); initServicePrefill(doc); initLightbox(doc); };
 
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { initAll(document); });
-    } else {
-      initAll(document);
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initAll(document));
+    else initAll(document);
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { initMobileNav: initMobileNav, initServicePrefill: initServicePrefill, initLightbox: initLightbox };
+    module.exports = { initMobileNav, initServicePrefill, initLightbox };
   }
 })();
