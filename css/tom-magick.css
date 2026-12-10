@@ -10,7 +10,8 @@ body.theme-tom { background: var(--color-black); color: var(--color-text-dark); 
 @media (min-width: 880px) { .hero-tom-grid { grid-template-columns: 1.1fr .9fr; gap: 3.5rem; } }
 .hero-tom .serif-accent { color: var(--color-red-on-dark); }
 .award-badge { display: inline-block; margin: 0 0 1.35rem; padding: .45rem .9rem; border: 1px solid var(--color-red); color: #fff; font: 700 .76rem/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
-.tom-portrait { border: 1px solid var(--color-border-dark); border-bottom: 3px solid var(--color-red); background: var(--color-charcoal); }
+.tom-portrait { border: 1px solid var(--color-border-dark); border-bottom: 3px solid var(--color-red); background: var(--color-charcoal); max-width: 460px; width: 100%; justify-self: center; }
+.tom-portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
 
 body.theme-tom .enquiry-form { background: var(--color-charcoal); border-color: var(--color-border-dark); color: var(--color-text-dark); }
 body.theme-tom .form-field input, body.theme-tom .form-field select, body.theme-tom .form-field textarea { background: var(--color-black); color: #fff; border-color: var(--color-border-dark); }
