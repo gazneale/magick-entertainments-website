@@ -59,11 +59,11 @@ test('mobile bottom-bar clearance sits on dark footer (no white body seam) and c
   assert.match(baseCss, /\.contact-card\s*\{[^}]*overflow-wrap:\s*anywhere/);
 });
 
-test('Concept 08 Double-Bill design uses Bebas Neue + Playfair + Space Grotesk and bans AI side-stripe borders', () => {
+test('Concept 08 Double-Bill design uses Bebas Neue + Cinzel + Space Grotesk and bans AI side-stripe borders', () => {
   const baseCss = fs.readFileSync('css/base.css', 'utf8');
   const mainCss = fs.readFileSync('css/main.css', 'utf8');
   assert.match(baseCss, /Bebas Neue/);
-  assert.match(baseCss, /Playfair Display/);
+  assert.match(baseCss, /Cinzel/);
   assert.match(baseCss, /Space Grotesk/);
   assert.match(mainCss, /\.double-hero/);
   assert.match(baseCss, /\.ticker/);

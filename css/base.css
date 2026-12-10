@@ -14,7 +14,7 @@
   --color-border-light: rgba(9, 9, 12, 0.14);
   --color-border-dark: rgba(248, 248, 246, 0.14);
   --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --font-italic: 'Playfair Display', Georgia, serif;
+  --font-accent: 'Cinzel', Georgia, serif;
   --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --radius: 0px;
 }
@@ -47,7 +47,7 @@ p { margin: 0 0 1rem; }
 .eyebrow { display: inline-block; margin: 0 0 .85rem; font: 700 .76rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--color-red); }
 .band-dark .eyebrow, .band-charcoal .eyebrow, .hero-tom .eyebrow, .reveal-band .eyebrow, .bill-right .eyebrow, .contact-card .eyebrow, body.theme-tom .eyebrow { color: var(--color-red-on-dark); }
 .lead { font-size: clamp(1.04rem, 1.5vw, 1.15rem); max-width: 56ch; }
-.serif-accent { font: 700 italic .68em/1 var(--font-italic); text-transform: none; letter-spacing: 0; display: block; margin-top: .25rem; }
+.serif-accent { font: 700 .52em/1.18 var(--font-accent); text-transform: uppercase; letter-spacing: .06em; display: block; margin-top: .35rem; }
 
 /* Layout & Bands */
 .container { width: min(100% - 2.25rem, 1240px); margin-inline: auto; }
@@ -142,7 +142,7 @@ p { margin: 0 0 1rem; }
 .review-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; border-top: 2px solid var(--color-black); padding-top: 2rem; }
 @media (min-width: 760px) { .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; } }
 .review-item { margin: 0; padding-bottom: 1.75rem; border-bottom: 1px solid var(--color-border-light); }
-.review-item blockquote { margin: 0 0 .85rem; font: 700 italic 1.2rem/1.35 var(--font-italic); }
+.review-item blockquote { margin: 0 0 .85rem; font: 600 italic 1.15rem/1.4 Georgia, serif; }
 .review-item figcaption { font: 700 .78rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--color-red); }
 
 .trust-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; font: 700 .8rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .1em; }
