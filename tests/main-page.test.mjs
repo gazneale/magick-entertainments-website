@@ -95,4 +95,7 @@ test('index.html includes Equipment Hire Stock List with SFX, Sound & PA, and Li
   ]) {
     assert.ok(doc.includes(item), `Missing equipment hire item/marker: ${item}`);
   }
+  const eqSection = doc.match(/<section id="equipment-hire"[\s\S]*?<\/section>/);
+  assert.ok(eqSection, 'Missing #equipment-hire section');
+  assert.doesNotMatch(eqSection[0], /stock-qty|&times;|×\s*\d/i, 'Equipment quantities should be removed');
 });
