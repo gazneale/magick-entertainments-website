@@ -24,6 +24,8 @@ test('tom-magick/index.html includes dark theatrical theme, scroll-reveal bands,
   }
   const revealCount = (doc.match(/class="[^"]*\breveal-band\b/g) || []).length;
   assert.ok(revealCount >= 2, 'Expected at least 2 sticky scroll-reveal photo bands on /tom-magick/');
+  assert.doesNotMatch(doc, /&pound;|£/i, 'No prices or currency amounts should appear on /tom-magick/');
+  assert.match(doc, /get in touch for a personalised quote/i, 'Expected personalised quote copy on /tom-magick/');
   assert.doesNotMatch(doc, /skiddle/i, 'Skiddle links must be removed');
   assert.doesNotMatch(doc, /fbcdn\.net|scontent\./i);
   assert.match(doc, /"@type"\s*:\s*"Person"/);

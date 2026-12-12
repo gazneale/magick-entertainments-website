@@ -30,6 +30,8 @@ test('index.html includes required sections, real business facts, and edit marke
     assert.ok(doc.includes(snippet), `Missing expected content: ${snippet}`);
   }
   assert.doesNotMatch(doc, /Lazer Levitation|Crystal Metamorphosis/i, 'Old illusions should not be listed');
+  assert.doesNotMatch(doc, /&pound;|£/i, 'No prices or currency amounts should appear on the page');
+  assert.match(doc, /get in touch for a personalised quote/i, 'Expected personalised quote copy');
   assert.doesNotMatch(doc, /skiddle/i, 'Skiddle links must be removed');
   assert.doesNotMatch(doc, /fbcdn\.net|scontent\./i, 'Must not hotlink Facebook CDN images');
   assert.match(doc, /class="[^"]*\breveal-band\b/);
@@ -76,7 +78,7 @@ test('index.html includes Equipment Hire Stock List with SFX, Sound & PA, and Li
     '<!-- EDIT: EQUIPMENT HIRE STOCK -->',
     'Special Effects',
     'FX Confetti Shots',
-    'La Matra Pyro System',
+    'Le Maitre Pyro System',
     'Low Fog Machine',
     'Spark Machines',
     'Sound &amp; PA',
@@ -86,11 +88,11 @@ test('index.html includes Equipment Hire Stock List with SFX, Sound & PA, and Li
     'Behringer X32 Compact',
     'Sennheiser Wireless Radio Mic System',
     'Lighting',
-    '200 Zoom Lights',
-    'Zoom Wash Lights',
+    'Equinox 200 Zoom Moving Heads',
+    'Zoom Wash Moving Heads',
     'Equinox MK2 LED Battens',
     'QTX Blinders',
-    'QTX Small PAR Lights',
+    'QTX Small LED PAR Lights',
     'data-enquire-service="Equipment Hire (SFX / PA / Lighting)"',
   ]) {
     assert.ok(doc.includes(item), `Missing equipment hire item/marker: ${item}`);
