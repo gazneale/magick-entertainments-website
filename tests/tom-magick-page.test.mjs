@@ -31,11 +31,10 @@ test('tom-magick/index.html includes dark theatrical theme, scroll-reveal bands,
   assert.match(doc, /"@type"\s*:\s*"Person"/);
 });
 
-test('tom-magick/index.html Netlify Form has required attributes and CTA pre-fill parity', () => {
+test('tom-magick/index.html Cloudflare Worker enquiry form has required attributes and CTA pre-fill parity', () => {
   const doc = html();
-  assert.match(doc, /<form[^>]*name="tom-magick-enquiry"[^>]*data-netlify="true"/);
-  assert.match(doc, /netlify-honeypot="bot-field"/);
-  assert.match(doc, /action="\/thanks\/"/);
+  assert.match(doc, /<form[^>]*name="tom-magick-enquiry"[^>]*method="POST"[^>]*action="\/api\/enquire"/);
+  assert.doesNotMatch(doc, /data-netlify|netlify-honeypot/i, 'Legacy Netlify form attributes should be removed');
   assert.match(doc, /<input[^>]*type="hidden"[^>]*name="form-name"[^>]*value="tom-magick-enquiry"/);
   assert.match(doc, /name="bot-field"/);
 

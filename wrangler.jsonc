@@ -1,0 +1,40 @@
+{
+  // Cloudflare Workers + Static Assets + Email Service configuration
+  // Deployed automatically from GitHub via Cloudflare Workers Builds (no build step required)
+  "name": "magick-entertainments-website",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  // Update ENQUIRY_TO_EMAIL and send_email[0].destination_address together when changing destination inbox
+  "vars": {
+    "ENQUIRY_FROM_EMAIL": "enquiries@magickentertainments.co.uk",
+    "ENQUIRY_FROM_NAME": "Magick Entertainments Website",
+    "ENQUIRY_TO_EMAIL": "tigglaves@live.co.uk"
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "tigglaves@live.co.uk"
+    }
+  ]
+}

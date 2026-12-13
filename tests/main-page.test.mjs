@@ -39,11 +39,10 @@ test('index.html includes required sections, real business facts, and edit marke
   assert.match(doc, /property="og:title"/);
 });
 
-test('index.html Netlify Form has all required attributes and valid service pre-fill parity', () => {
+test('index.html Cloudflare Worker enquiry form has all required attributes and valid service pre-fill parity', () => {
   const doc = html();
-  assert.match(doc, /<form[^>]*name="magick-enquiry"[^>]*data-netlify="true"/);
-  assert.match(doc, /netlify-honeypot="bot-field"/);
-  assert.match(doc, /action="\/thanks\/"/);
+  assert.match(doc, /<form[^>]*name="magick-enquiry"[^>]*method="POST"[^>]*action="\/api\/enquire"/);
+  assert.doesNotMatch(doc, /data-netlify|netlify-honeypot/i, 'Legacy Netlify form attributes should be removed');
   assert.match(doc, /<input[^>]*type="hidden"[^>]*name="form-name"[^>]*value="magick-enquiry"/);
   assert.match(doc, /name="bot-field"/);
 

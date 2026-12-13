@@ -1,0 +1,16 @@
+.git
+.gitignore
+.DS_Store
+.superpowers
+.wrangler
+docs
+tests
+worker
+README.md
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+package.json
+package-lock.json
+node_modules
+netlify.toml

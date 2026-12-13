@@ -153,7 +153,7 @@ p { margin: 0 0 1rem; }
 .faq-list details[open] summary { color: var(--color-red); margin-bottom: .65rem; }
 .faq-list p:last-child { margin-bottom: 0; color: var(--color-muted-light); }
 
-/* Contact & Netlify Enquiry Form */
+/* Contact & Enquiry Form */
 .contact-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
 @media (min-width: 860px) { .contact-grid { grid-template-columns: 5fr 7fr; } }
 .contact-card { padding: 2rem; background: var(--color-black); color: #fff; border-top: 3px solid var(--color-red); overflow-wrap: anywhere; }
